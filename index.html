@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07131f">
+  <meta name="description" content="折纸鸢 Zephyr_JY 的元旦彩蛋：让一只纸鸢穿过星光，把新年祝福送到你面前。">
+  <meta property="og:title" content="折纸鸢 · 元旦彩蛋">
+  <meta property="og:description" content="有一只纸鸢，把新年藏进了夜空。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="折纸鸢 · 元旦彩蛋">
+  <meta name="twitter:description" content="有一只纸鸢，把新年藏进了夜空。">
+  <meta name="twitter:image" content="assets/og-cover.jpg">
+  <title>折纸鸢 · 元旦彩蛋</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-state="intro">
+
+  <!-- 夜空背景 -->
+  <div class="backdrop" aria-hidden="true">
+    <span class="aurora aurora--one"></span>
+    <span class="aurora aurora--two"></span>
+    <canvas id="sky" class="sky-canvas"></canvas>
+    <span class="sky-glow"></span>
+    <svg class="ridge ridge--back" viewBox="0 0 1600 360" preserveAspectRatio="none">
+      <path d="M0 292 L74 258 L142 273 L226 213 L282 247 L358 188 L432 245 L520 219 L604 259 L694 230 L772 272 L882 232 L984 265 L1086 221 L1160 254 L1242 209 L1316 251 L1404 225 L1502 266 L1600 242 L1600 360 L0 360 Z"/>
+    </svg>
+    <svg class="ridge ridge--front" viewBox="0 0 1600 360" preserveAspectRatio="none">
+      <path d="M0 324 C150 301 254 316 366 284 C482 251 566 303 700 298 C834 293 926 266 1044 290 C1170 316 1286 291 1416 301 C1500 308 1560 300 1600 290 L1600 360 L0 360 Z"/>
+    </svg>
+    <span class="mist"></span>
+  </div>
+
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- 页面顶栏 -->
+  <header class="site-header" id="siteHeader">
+    <button class="brand" id="brandBtn" type="button" aria-label="折纸鸢，回到彩蛋首页">
+      <svg class="brand__crane" viewBox="0 0 300 240" aria-hidden="true">
+        <polygon points="126,116 187,22 204,125" fill="#b48651"/>
+        <polygon points="90,125 21,65 88,151" fill="#d8ae72"/>
+        <polygon points="158,113 218,56 229,96 183,139" fill="#b9854d"/>
+        <polygon points="158,113 218,56 229,96" fill="#f8e4b7"/>
+        <polygon points="218,56 252,82 229,96" fill="#df765b"/>
+        <polygon points="84,126 154,103 150,190 92,156" fill="#b7874e"/>
+        <polygon points="154,103 190,128 150,190" fill="#edd19b"/>
+        <polygon points="87,130 107,6 151,139" fill="#fff2d2"/>
+        <polygon points="107,6 176,140 151,139" fill="#e0ba7f"/>
+      </svg>
+      <span class="brand__cn">折纸鸢</span>
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__en">ZEPHYR_JY</span>
+    </button>
+
+    <div class="header-right">
+      <span class="header-date" aria-hidden="true"><span class="js-year">2027</span> · 01 · 01</span>
+
+      <button class="ghost-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="关闭音效">
+        <svg class="sound-icon sound-icon--on" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5H4Z"/>
+          <path d="M15.5 9a4.2 4.2 0 0 1 0 6"/>
+          <path d="M18.2 6.6a7.8 7.8 0 0 1 0 10.8"/>
+        </svg>
+        <svg class="sound-icon sound-icon--off" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5H4Z"/>
+          <path d="m16 9.5 5 5m0-5-5 5"/>
+        </svg>
+        <span class="sound-label">声音</span>
+        <span class="sound-state" id="soundState">开</span>
+      </button>
+
+      <button class="ghost-btn ghost-btn--replay" id="replayBtn" type="button" aria-label="再看一次动画" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 12a8 8 0 1 1-2.5-5.8"/>
+          <path d="M20 4.5V10h-5.5"/>
+        </svg>
+        <span>重播</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 第一幕：引言 -->
+    <section class="scene scene--intro" id="intro" aria-labelledby="introTitle">
+      <div class="intro-copy">
+        <p class="eyebrow intro-eyebrow">
+          <span class="eyebrow__star" aria-hidden="true">✦</span>
+          <span><span class="js-year-cn">二〇二七</span> · 元旦彩蛋</span>
+        </p>
+
+        <h1 class="intro-title" id="introTitle">
+          把新年，<br>
+          <span>折成一只纸鸢。</span>
+        </h1>
+
+        <p class="intro-lead">有一封小小的元旦来信，藏在今夜的星光里。<br><span class="lead-tail">让纸鸢替你拆开它。</span></p>
+
+        <div class="intro-actions">
+          <button class="btn btn--primary" id="startBtn" type="button">
+            <span class="btn__spark" aria-hidden="true">✦</span>
+            <span>拆开彩蛋</span>
+            <span class="btn__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </button>
+          <p class="intro-hint">轻触开启 <span aria-hidden="true">·</span> 约 5 秒 <span aria-hidden="true">·</span> 带轻音效</p>
+        </div>
+      </div>
+
+      <div class="intro-art" aria-hidden="true">
+        <div class="art-stage intro-stage">
+          <span class="year-ghost year-ghost--intro js-year">2027</span>
+
+          <div class="halo">
+            <span class="orbit orbit--outer"><i class="orbit__dot"></i></span>
+            <span class="orbit orbit--inner"><i class="orbit__dot orbit__dot--teal"></i></span>
+            <span class="halo__core"></span>
+          </div>
+
+          <div class="crane-idle" id="introCraneWrap">
+            <svg id="introCrane" class="crane-art" viewBox="0 0 300 240">
+              <g class="crane__wing crane__wing--far">
+                <polygon points="126,116 187,22 204,125" fill="#b68751"/>
+                <polygon points="126,116 187,22 172,127" fill="#d8b276"/>
+                <polyline points="126,116 187,22 204,125" fill="none" stroke="#fff0ca" stroke-opacity=".26" stroke-width=".9"/>
+                <line x1="187" y1="22" x2="126" y2="116" stroke="#fff2d1" stroke-opacity=".32" stroke-width=".8"/>
+              </g>
+
+              <g class="crane__tail">
+                <polygon points="90,125 21,65 88,151" fill="#b98950"/>
+                <polygon points="90,125 21,65 61,122" fill="#e8c68c"/>
+                <line x1="21" y1="65" x2="90" y2="125" stroke="#fff1ce" stroke-opacity=".42" stroke-width=".9"/>
+                <line x1="21" y1="65" x2="88" y2="151" stroke="#6e4d2a" stroke-opacity=".28" stroke-width=".8"/>
+              </g>
+
+              <g class="crane__neck">
+                <polygon points="158,113 218,56 252,82 229,96 183,139" fill="#d8ae70"/>
+                <polygon points="158,113 218,56 229,96" fill="#fbe9c0"/>
+                <polygon points="218,56 252,82 229,96" fill="#df765b"/>
+                <polygon points="158,113 229,96 183,139" fill="#b9854d"/>
+                <polyline points="158,113 218,56 252,82 229,96 183,139" fill="none" stroke="#fff2d0" stroke-opacity=".32" stroke-width=".9"/>
+                <line x1="158" y1="113" x2="229" y2="96" stroke="#fff4d7" stroke-opacity=".42" stroke-width=".8"/>
+              </g>
+
+              <g class="crane__body">
+                <polygon points="84,126 154,103 150,190 92,156" fill="#ae7e47"/>
+                <polygon points="154,103 190,128 150,190" fill="#f0d39b"/>
+                <polygon points="154,103 190,128 171,137 84,126" fill="#d9b176"/>
+                <polyline points="84,126 154,103 190,128 150,190 92,156 84,126" fill="none" stroke="#fff1d0" stroke-opacity=".3" stroke-width=".9"/>
+                <line x1="154" y1="103" x2="150" y2="190" stroke="#6b4b29" stroke-opacity=".23" stroke-width=".9"/>
+              </g>
+
+              <g class="crane__wing crane__wing--near">
+                <polygon points="87,130 107,6 151,139" fill="#fff2d1"/>
+                <polygon points="107,6 176,140 151,139" fill="#e4c085"/>
+                <polyline points="87,130 107,6 176,140 151,139 87,130" fill="none" stroke="#fff5dd" stroke-opacity=".55" stroke-width="1"/>
+                <line x1="107" y1="6" x2="151" y2="139" stroke="#9c733e" stroke-opacity=".26" stroke-width=".9"/>
+                <line x1="87" y1="130" x2="151" y2="139" stroke="#fff2cf" stroke-opacity=".42" stroke-width=".8"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="seal seal--intro"><span>元</span><span>旦</span></div>
+          <div class="art-caption"><span aria-hidden="true">✦</span> 纸鸢 · 一笺新岁</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二幕：揭晓 -->
+    <section class="scene scene--final" id="wish" aria-labelledby="wishTitle" hidden aria-hidden="true">
+      <div class="wish-copy">
+        <p class="eyebrow wish-eyebrow reveal-item" style="--delay:.24s">
+          <span class="eyebrow__star" aria-hidden="true">✦</span>
+          <span>来自星空的元旦来信</span>
+          <span class="eyebrow__dash" aria-hidden="true"></span>
+          <span class="js-year">2027</span>
+        </p>
+
+        <button class="from-line reveal-item" id="signatureTrigger" type="button" style="--delay:.52s"
+                aria-label="署名：zjy，折纸鸢，Zephyr_JY。点击解锁隐藏彩蛋。">
+          <span class="sig sig--zjy">zjy</span>
+          <span class="slash" aria-hidden="true">/</span>
+          <span class="sig sig--cn">折纸鸢</span>
+          <span class="slash" aria-hidden="true">/</span>
+          <span class="sig sig--handle">Zephyr_JY</span>
+          <span class="sig-glow" aria-hidden="true"></span>
+        </button>
+
+        <h2 class="wish-title" id="wishTitle" tabindex="-1" aria-label="祝你元旦快乐，新年天天开心">
+          <span class="reveal-line">
+            <span class="wish-line wish-line--first" style="--delay:.86s"><span class="wish-pre" aria-hidden="true">祝你</span><span class="wish-main" aria-hidden="true">元旦快乐</span></span>
+          </span>
+          <span class="reveal-line reveal-line--second">
+            <span class="wish-line wish-line--second" style="--delay:1.16s" aria-hidden="true">新年天天开心</span>
+          </span>
+        </h2>
+
+        <p class="wish-note reveal-item" style="--delay:1.58s">愿新岁的每一束光，都落在你身上。</p>
+
+        <div class="wish-actions reveal-item" style="--delay:1.88s">
+          <button class="btn btn--firework" id="fireworkBtn" type="button">
+            <span aria-hidden="true">✦</span>
+            <span>再放一朵烟花</span>
+          </button>
+          <span class="wish-keyhint">或敲下 <kbd>Z</kbd><kbd>J</kbd><kbd>Y</kbd>，点亮署名</span>
+        </div>
+      </div>
+
+      <div class="final-art reveal-item" style="--delay:.32s" aria-hidden="true">
+        <div class="final-stage">
+          <span class="year-ghost year-ghost--final js-year">2027</span>
+
+          <div class="eclipse">
+            <span class="eclipse__flare"></span>
+          </div>
+
+          <div class="halo halo--final">
+            <span class="orbit orbit--outer"><i class="orbit__dot"></i></span>
+            <span class="orbit orbit--inner"><i class="orbit__dot orbit__dot--teal"></i></span>
+            <span class="halo__core"></span>
+          </div>
+
+          <div class="crane-final">
+            <svg class="crane-art" viewBox="0 0 300 240">
+              <g class="crane__wing crane__wing--far">
+                <polygon points="126,116 187,22 204,125" fill="#b68751"/>
+                <polygon points="126,116 187,22 172,127" fill="#d8b276"/>
+                <polyline points="126,116 187,22 204,125" fill="none" stroke="#fff0ca" stroke-opacity=".26" stroke-width=".9"/>
+                <line x1="187" y1="22" x2="126" y2="116" stroke="#fff2d1" stroke-opacity=".32" stroke-width=".8"/>
+              </g>
+
+              <g class="crane__tail">
+                <polygon points="90,125 21,65 88,151" fill="#b98950"/>
+                <polygon points="90,125 21,65 61,122" fill="#e8c68c"/>
+                <line x1="21" y1="65" x2="90" y2="125" stroke="#fff1ce" stroke-opacity=".42" stroke-width=".9"/>
+                <line x1="21" y1="65" x2="88" y2="151" stroke="#6e4d2a" stroke-opacity=".28" stroke-width=".8"/>
+              </g>
+
+              <g class="crane__neck">
+                <polygon points="158,113 218,56 252,82 229,96 183,139" fill="#d8ae70"/>
+                <polygon points="158,113 218,56 229,96" fill="#fbe9c0"/>
+                <polygon points="218,56 252,82 229,96" fill="#df765b"/>
+                <polygon points="158,113 229,96 183,139" fill="#b9854d"/>
+                <polyline points="158,113 218,56 252,82 229,96 183,139" fill="none" stroke="#fff2d0" stroke-opacity=".32" stroke-width=".9"/>
+                <line x1="158" y1="113" x2="229" y2="96" stroke="#fff4d7" stroke-opacity=".42" stroke-width=".8"/>
+              </g>
+
+              <g class="crane__body">
+                <polygon points="84,126 154,103 150,190 92,156" fill="#ae7e47"/>
+                <polygon points="154,103 190,128 150,190" fill="#f0d39b"/>
+                <polygon points="154,103 190,128 171,137 84,126" fill="#d9b176"/>
+                <polyline points="84,126 154,103 190,128 150,190 92,156 84,126" fill="none" stroke="#fff1d0" stroke-opacity=".3" stroke-width=".9"/>
+                <line x1="154" y1="103" x2="150" y2="190" stroke="#6b4b29" stroke-opacity=".23" stroke-width=".9"/>
+              </g>
+
+              <g class="crane__wing crane__wing--near">
+                <polygon points="87,130 107,6 151,139" fill="#fff2d1"/>
+                <polygon points="107,6 176,140 151,139" fill="#e4c085"/>
+                <polyline points="87,130 107,6 176,140 151,139 87,130" fill="none" stroke="#fff5dd" stroke-opacity=".55" stroke-width="1"/>
+                <line x1="107" y1="6" x2="151" y2="139" stroke="#9c733e" stroke-opacity=".26" stroke-width=".9"/>
+                <line x1="87" y1="130" x2="151" y2="139" stroke="#fff2cf" stroke-opacity=".42" stroke-width=".8"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="seal seal--final"><span>元</span><span>旦</span></div>
+          <div class="final-ribbon"><span>一笺新岁</span><i aria-hidden="true"></i><span>寄往春天</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 动画与烟花叠加层 -->
+  <canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
+  <div class="burst-flash" id="burstFlash" aria-hidden="true"></div>
+  <div class="flight-layer" id="flightLayer" aria-hidden="true"></div>
+
+  <button class="skip-btn" id="skipBtn" type="button" hidden>跳过动画 <span aria-hidden="true">→</span></button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true" hidden>
+    <span class="toast__tag">隐藏彩蛋 · SECRET UNLOCKED</span>
+    <p class="toast__text" id="toastText"></p>
+    <span class="toast__sign" id="toastSign"></span>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">这只纸鸢需要 JavaScript 才能起飞，请启用后再刷新页面。</div>
+  </noscript>
+</body>
+</html>
