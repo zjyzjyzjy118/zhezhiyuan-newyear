@@ -1,5 +1,9 @@
 # 折纸鸢 · 元旦彩蛋
 
+**在线地址：[https://zhezhiyuan.dpdns.org/](https://zhezhiyuan.dpdns.org/)**
+
+源码仓库：[zjyzjyzjy118/zhezhiyuan-newyear](https://github.com/zjyzjyzjy118/zhezhiyuan-newyear)
+
 一封会飞的元旦来信：折纸鸢掠过星空，在烟花里化作落款，最后亮出——
 
 > **zjy / 折纸鸢 / Zephyr_JY**
@@ -12,7 +16,7 @@
 
 双击 [index.html](index.html) 即可。整个页面是纯静态的：不用安装、不用构建、不用联网，也没有外部字体、统计脚本或追踪代码。
 
-想分享给别人时，把整个文件夹原样上传到任意静态托管即可，例如 GitHub Pages、Cloudflare Pages、Vercel 或 Netlify。页面已配置 `og-cover.jpg` 作为 Open Graph / X 分享封面（微信内直接转发链接时不一定会采用）。
+现在已经托管在 GitHub Pages，并绑定自定义域名。想换地方时，把整个文件夹原样上传到任意静态托管即可。页面已配置 `og-cover.jpg` 作为 Open Graph / X 分享封面（微信内直接转发链接时不一定会采用）。
 
 ## 彩蛋怎么玩
 
